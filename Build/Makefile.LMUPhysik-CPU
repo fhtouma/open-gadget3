@@ -1,0 +1,10 @@
+# ml spack/2024.07
+# ml gsl/2.7.1-gcc-13.2.0
+# ml openmpi/5.0.0-gcc-13.2.0
+# ml hdf5/1.14.3-gcc-13.2.0-openmpi
+# ml fftw/3.3.10-gcc-13.2.0-openmpi
+
+FFTW_INCL= -I/software/opt/el_9/x86_64/spack/2024.07/spack/opt/spack/linux-almalinux9-x86_64_v2/gcc-13.2.0/fftw-3.3.10-cnydzjwriywksrqwint6yy7bysflqbxs/include
+
+OPTIMIZE = -std=c++23 -g -O3 -fopenmp
+MPICHLIB =

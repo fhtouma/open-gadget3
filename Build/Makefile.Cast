@@ -1,0 +1,10 @@
+#ml tbb
+#ml compiler-rt
+#ml umf
+#ml compiler
+#ml openmpi/intel
+
+#export OMPI_MPICXX=icpx
+
+OPTIMIZE  = -std=c++23  -g -O2 -qopenmp
+MPICHLIB  =

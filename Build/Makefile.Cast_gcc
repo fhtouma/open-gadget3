@@ -1,0 +1,14 @@
+# module load gnu-mpich
+# module load gnu-openmpi
+
+OPTIMIZE  = -std=c++17  -g -O2  -fopenmp
+
+ifdef ADD_COMPILE_OPTIONS
+    OPTIMIZE += -fsanitize=undefined -fsanitize-address-use-after-scope -fbounds-check -Wall #-fsanitize=leak 
+endif
+
+ifdef CREATE_GCOV_REPORT
+    OPTIMIZE += -fprofile-arcs -ftest-coverage
+endif
+
+MPICHLIB  =

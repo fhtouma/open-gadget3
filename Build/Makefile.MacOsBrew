@@ -1,0 +1,10 @@
+CC        = mpic++
+CXX       = mpic++
+OPTIMIZE  = -std=c++17 -Wall -g #-O2
+GSL_INCL  =
+GSL_LIBS  =
+FFTW_INCL = -I/usr/local/include
+FFTW_LIBS = -L/usr/local/lib
+MPICHLIB  =
+HDF5INCL  = -I/usr/local/include
+HDF5LIB   = -L/usr/local/lib

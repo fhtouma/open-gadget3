@@ -1,0 +1,50 @@
+#!/bin/bash
+
+### SPH
+make clean
+make CONFIG=tests/SodShock/ADSOD-SPH.Config.sh -j
+$OPENGADGET3_EXE_COMMAND tests/SodShock/ADSOD-SPH.parameters.tex
+rm snap*
+
+# create gcov files
+echo "Creating coverage files for run"
+find . -name "*.cpp" -exec gcov {} \;
+lcov --capture --directory . --output-file coverage_SodShockSPH.info
+
+# clean up
+find . -name "*.gcov" -type f -delete
+find . -name "*.gcda" -type f -delete
+find . -name "*.gcno" -type f -delete
+
+### MFM
+make clean
+make CONFIG=tests/SodShock/ADSOD-MFM.Config.sh
+$OPENGADGET3_EXE_COMMAND tests/SodShock/ADSOD-MFM.parameters.tex
+rm snap*
+
+# create gcov files
+echo "Creating coverage files for run"
+find . -name "*.cpp" -exec gcov {} \;
+lcov --capture --directory . --output-file coverage_SodShockMFM.info
+
+# clean up
+find . -name "*.gcov" -type f -delete
+find . -name "*.gcda" -type f -delete
+find . -name "*.gcno" -type f -delete
+
+### PES
+make clean
+make CONFIG=tests/SodShock/ADSOD-PES.Config.sh -j
+$OPENGADGET3_EXE_COMMAND tests/SodShock/ADSOD-PES.parameters.tex
+rm snap*
+
+# create gcov files
+echo "Creating coverage files for run"
+find . -name "*.cpp" -exec gcov {} \;
+lcov --capture --directory . --output-file coverage_SodShockPES.info
+
+# clean up
+make clean
+find . -name "*.gcov" -type f -delete
+find . -name "*.gcda" -type f -delete
+find . -name "*.gcno" -type f -delete
